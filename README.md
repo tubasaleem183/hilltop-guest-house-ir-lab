@@ -1,13 +1,14 @@
 # Hilltop Guest House — Incident Response Lab (Task 1)
 
-All logs and IP addresses in this lab are simulated for training purposes.
+All logs, IP addresses, and usernames in this lab are simulated for educational and internship purposes.
 
-## Environment
-- VirtualBox VM running Kali Linux
-- Working directory: `~/hilltop-lab/` (`logs/`, `evidence/`)
+## Lab Environment
+- **Platform:** Oracle VirtualBox (Isolated VM)
+- **OS:** Kali Linux (`tuba@kali`)
+- **Workspace:** `~/hilltop-lab/` (`logs/` and `evidence/`)
 
-## Findings
-- `192.168.56.105`: 3 failed login attempts (`admin`, `root`)
-- `203.0.113.44`: 1 failed login attempt (`guest`)
-- `192.168.56.10`: Accepted login (`reception`, filtered out)
--
+## How to Recreate the Lab & Run the Log Generator
+1. Create the directory structure:
+   ```bash
+   mkdir -p ~/hilltop-lab/logs ~/hilltop-lab/evidence
+   cd ~/hilltop-lab
