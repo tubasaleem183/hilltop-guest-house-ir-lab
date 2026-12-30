@@ -1,8 +1,10 @@
-## Before vs. After Open Ports & Services
+## Before vs. After Hardening Comparison
 
-| Area | Before Hardening (`evidence/before/`) | After Hardening (`evidence/after/`) | Verification Command |
+| Metric | Before Hardening | After Hardening | Verification / Proof |
 | :--- | :--- | :--- | :--- |
-| **Open Ports** | See `evidence/before/open-ports.txt` | See `evidence/after/open-ports.txt` | `ss -tulpn` |
-| **Running Services** | See `evidence/before/running-services.txt` | See `evidence/after/running-services.txt` | `systemctl list-units --type=service --state=running` |
-| **SSH Config** | Baseline config | `evidence/after/ssh-config.txt` | `sshd -T \| grep passwordauthentication` |
-| **UFW Firewall** | Inactive / Baseline | `evidence/after/ufw-status.txt` | `sudo ufw status verbose` |
+| **Open Ports** | Baseline ports (see `evidence/before/open-ports.txt`) | Hardened ports (see `evidence/after/open-ports.txt`) | `ss -tulpn` |
+| **Running Services** | 21 units | 20 units | `systemctl list-units --type=service --state=running` |
+| **SSH Password Auth** | Enabled / unverified | `passwordauthentication no` | `sshd -T` (`evidence/sshd-config-check.txt`) |
+| **UFW Firewall** | Inactive / missing | Active (default deny incoming) | `sudo ufw status verbose` |
+
+Running services changed from 21 to 20 units (minimal delta) because the lab VM uses a lightweight baseline where only targeted hardening adjustments were applied.
