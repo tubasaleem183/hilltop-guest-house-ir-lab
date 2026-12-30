@@ -8,3 +8,5 @@
 | **UFW Firewall** | Inactive / missing | Active (default deny incoming) | `sudo ufw status verbose` |
 
 Running services changed from 21 to 20 units (minimal delta) because the lab VM uses a lightweight baseline where only targeted hardening adjustments were applied.
+Edited `/etc/ssh/sshd_config` to set `PasswordAuthentication no` and `PermitRootLogin prohibit-password`.
+SSH refusal proof: `task2/evidence/after/ssh-password-refusal.txt`
