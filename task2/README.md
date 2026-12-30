@@ -2,7 +2,7 @@
 
 | Metric | Before Hardening | After Hardening | Verification / Proof |
 | :--- | :--- | :--- | :--- |
-| **Open Ports** | Baseline ports (see `evidence/before/open-ports.txt`) | Hardened ports (see `evidence/after/open-ports.txt`) | `ss -tulpn` |
+| **Open Ports** | 2 open ports (22/tcp, 80/tcp) | 1 open port (22/tcp only; 80/tcp closed) | `ss -tulpn` |
 | **Running Services** | 21 units | 20 units | `systemctl list-units --type=service --state=running` |
 | **SSH Password Auth** | Enabled / unverified | `passwordauthentication no` | `sshd -T` (`evidence/sshd-config-check.txt`) |
 | **UFW Firewall** | Inactive / missing | Active (default deny incoming) | `sudo ufw status verbose` |
