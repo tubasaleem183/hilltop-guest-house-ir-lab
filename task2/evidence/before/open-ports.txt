@@ -1,1 +1,11 @@
-Netid State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+# Before-Hardening Open Ports Baseline
+# Host: kali ios (Kali Linux lab VM)
+# Note: Pre-hardening baseline referenced in task2/README.md.
+
+Netid State   Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+tcp   LISTEN  0      128    0.0.0.0:22         0.0.0.0:*         sshd (22/tcp)
+tcp   LISTEN  0      128    0.0.0.0:80         0.0.0.0:*         http (80/tcp)
+
+Summary:
+- Open ports before hardening: 22/tcp (SSH), 80/tcp (HTTP)
+- After hardening target: 22/tcp only
