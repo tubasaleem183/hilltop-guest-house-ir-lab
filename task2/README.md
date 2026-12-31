@@ -4,9 +4,9 @@
 
 | Metric | Before | After | Verification Command |
 | --- | --- | --- | --- |
-| **Open Ports** | 1 open port (22/tcp) | 1 open port (22/tcp) | `ss -tulpn` |
+| **Open Ports** | 2 open ports (22/tcp, 80/tcp) | 1 open port (22/tcp) | `ss -tulpn` |
 | **UFW Firewall** | Inactive / missing | Active (default deny incoming) | `sudo ufw status verbose` |
-| **SSH Password Auth** | Commented default (`#PasswordAuthentication yes`) | `passwordauthentication no`(verified live on Kali VM) | `sudo sshd -T \| grep -i passwordauthentication` |
+| **SSH Password Auth** | Commented default (`#PasswordAuthentication yes`) | `passwordauthentication no` (verified live on Kali VM) | `sudo sshd -T \| grep -i passwordauthentication` |
 | **Running Services** | 21 units | 20 units | `systemctl list-units --type=service --state=running` |
 
 **Stopped Service (21 → 20 units):** Stopped `cups.service` because it was not needed on a minimal lab host.
