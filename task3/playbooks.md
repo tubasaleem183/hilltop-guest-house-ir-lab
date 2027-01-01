@@ -47,22 +47,23 @@ These three short playbooks are written for a non-technical hotel manager to fol
    * Confirm only authorized services are running (`systemctl list-units --type=service --state=running`) and brief staff on spotting phishing emails.
 
 ---
-
 ## Playbook 3: Lost or Stolen Staff Laptop
 **Example:** A manager or staff member misplaces a work laptop containing booking access or saved credentials.
 
 1. **Detection**
    * Staff member reports the laptop missing immediately to the Hotel Manager.
-   * Check if the laptop or its accounts show any new login attempts in the logs:
-     * `grep -i "accepted" /var/log/auth.log`
-     * `grep -i "failed" /var/log/auth.log`
+   * Check the **Linux authentication log (`/var/log/auth.log`)** on the management host to see if anyone is trying to log in using the laptop's accounts or SSH keys after it went missing:
+     * `grep -E "Accepted|Failed" /var/log/auth.log | tail -n 20`
+     * **What to expect:** Any unexpected `Accepted publickey` / `Accepted password` or repeated `Failed password` lines after the time the laptop was lost, showing the username and source IP address.
 2. **Containment**
    * Change passwords for all accounts that were logged in on that laptop (email, booking system, router admin).
-   * Remove/revoke any SSH public keys or saved access tied to that laptop from the management host so it cannot reconnect.
+   * Remove/revoke any SSH public keys tied to that laptop from `~/.ssh/authorized_keys` on the management host so it cannot reconnect.
    * If remote wipe/lock is available, trigger it immediately.
 3. **Evidence**
    * Record when and where the laptop was last seen, its serial number, and which accounts it had access to.
-   * Save any recent login log entries (`ss -tulpn` and `/var/log/auth.log` checks) to confirm whether anyone accessed the network after it went missing.
+   * Save the recent authentication log entries and active connections as proof:
+     * `grep -E "Accepted|Failed" /var/log/auth.log | tail -n 50 > evidence-lost-laptop-auth.txt`
+     * `ss -tulpn > evidence-lost-laptop-ports.txt`
 4. **Recovery**
    * File a police report if theft is suspected.
    * Set up the replacement laptop with a screen lock, full-disk encryption, and fresh passwords/keys before reconnecting it to the hotel network.
